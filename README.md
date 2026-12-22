@@ -6,6 +6,10 @@ This repository is intentionally not tied to a specific coding-agent harness. Sk
 
 ## Skills
 
+### coding-standards
+
+[`skills/coding-standards`](skills/coding-standards/SKILL.md) holds the judgement rules shared across repositories, one file per topic. It starts with [tests](skills/coding-standards/tests.md).
+
 ### docs
 
 [`skills/docs`](skills/docs/SKILL.md) helps agents create and improve technical documentation.
