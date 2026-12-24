@@ -58,6 +58,7 @@ else
   body=$description
 fi
 
+# shellcheck disable=SC2016 # $names in a GraphQL query are GraphQL variables, not shell ones.
 response=$(gh api graphql \
   -f query='mutation($threadId: ID!, $body: String!) { addPullRequestReviewThreadReply(input: {pullRequestReviewThreadId: $threadId, body: $body}) { comment { id url } } }' \
   -f threadId="$thread_id" \

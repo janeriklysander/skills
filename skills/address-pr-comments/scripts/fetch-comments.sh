@@ -42,6 +42,7 @@ is_bot_report='(.body | test("<!-- sarif-pr-comment|<!-- linear-linkback -->"))'
 cursor=null
 thread_pages=0
 while :; do
+  # shellcheck disable=SC2016 # $names in a GraphQL query are GraphQL variables, not shell ones.
   page=$(api -f query='query($owner:String!, $name:String!, $number:Int!, $cursor:String) { repository(owner:$owner, name:$name) { pullRequest(number:$number) { reviewThreads(first:100, after:$cursor) { nodes { id isResolved isOutdated path line originalLine } pageInfo { hasNextPage endCursor } } } } }' -F owner="$owner" -F name="$name" -F number="$number" -F cursor="$cursor") || fail 'Could not fetch review threads.'
   jq -e '.data.repository.pullRequest.reviewThreads' >/dev/null <<<"$page" || fail 'GitHub returned no review-thread data.'
   thread_pages=$((thread_pages + 1))
@@ -58,6 +59,7 @@ while IFS= read -r thread; do
   comments='[]'
   cursor=null
   while :; do
+    # shellcheck disable=SC2016 # $names in a GraphQL query are GraphQL variables, not shell ones.
     page=$(api -f query='query($id:ID!, $cursor:String) { node(id:$id) { ... on PullRequestReviewThread { comments(first:100, after:$cursor) { nodes { id author { login } body url } pageInfo { hasNextPage endCursor } } } } }' -F id="$id" -F cursor="$cursor") || fail 'Could not fetch review-thread comments.'
     jq -e '.data.node.comments' >/dev/null <<<"$page" || fail 'GitHub returned no review-thread comment data.'
     comments=$(jq -c --argjson prior "$comments" '$prior + .data.node.comments.nodes' <<<"$page")
@@ -72,6 +74,7 @@ done <"$tmpdir/threads.jsonl"
 cursor=null
 pr_comment_pages=0
 while :; do
+  # shellcheck disable=SC2016 # $names in a GraphQL query are GraphQL variables, not shell ones.
   page=$(api -f query='query($owner:String!, $name:String!, $number:Int!, $cursor:String) { repository(owner:$owner, name:$name) { pullRequest(number:$number) { comments(first:100, after:$cursor) { nodes { id author { login } body url } pageInfo { hasNextPage endCursor } } } } }' -F owner="$owner" -F name="$name" -F number="$number" -F cursor="$cursor") || fail 'Could not fetch pull-request comments.'
   jq -e '.data.repository.pullRequest.comments' >/dev/null <<<"$page" || fail 'GitHub returned no pull-request comment data.'
   pr_comment_pages=$((pr_comment_pages + 1))
