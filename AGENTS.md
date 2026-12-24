@@ -6,11 +6,11 @@ Guidance for coding agents working in this repository.
 
 This is an agent-agnostic skills repository. It contains reusable Markdown skills under `skills/<name>/`.
 
-This repo has no build system, package manager, or test suite. The only executable is the docs lint script.
-
 ## Repository layout
 
 ```text
+scripts/
+  check.sh
 skills/
   docs/
     SKILL.md
@@ -18,6 +18,8 @@ skills/
     templates/
     scripts/
       lint-docs.sh
+tests/
+  check.bats
 ```
 
 ## Skill format
@@ -46,15 +48,19 @@ Keep skill source harness-agnostic:
 - Keep model-invoked descriptions to the distinct triggers needed for invocation; use user-invoked skills when autonomous invocation is unnecessary.
 - Prefer a bundled deterministic script for skill work that can be reliably reduced to one; have the skill consume its compact output instead of rediscovering the result.
 
-## Linting
+## Checks
 
-Run the docs linter after changing Markdown:
+Work is done when this passes:
 
 ```bash
-bash skills/docs/scripts/lint-docs.sh <file-or-directory>
+bash scripts/check.sh
 ```
 
-The script requires Node.js for markdownlint through `npx`. Vale runs when installed.
+CI runs the same command as the `checks` job on every pull request. The script needs Node.js, [uv](https://docs.astral.sh/uv/), and `jq`. Name one or more checks to run only those, such as `bash scripts/check.sh links`.
+
+- A suppressed finding names its rule and gives a reason.
+- `skills/message/VOICE.md` is a symlink to the copy in `user-tone-of-voice`. Edit that copy.
+- Vale checks prose and never blocks a merge. Where it is installed, run it with `bash skills/docs/scripts/lint-docs.sh <file-or-directory>`.
 
 ## Working rules
 
@@ -62,4 +68,3 @@ The script requires Node.js for markdownlint through `npx`. Vale runs when insta
 - Preserve relative links when moving skill resources.
 - Prefer repo-relative paths in examples.
 - Check for harness-specific leftovers before finishing.
-- Run relevant lint checks before reporting done.

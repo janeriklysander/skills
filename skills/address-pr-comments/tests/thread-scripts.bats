@@ -1,5 +1,7 @@
 #!/usr/bin/env bats
 
+bats_require_minimum_version 1.5.0
+
 setup() {
   root="$BATS_TEST_DIRNAME/.."
   fake_bin="$BATS_TEST_TMPDIR/bin"
@@ -82,7 +84,7 @@ EOF
 
   [ "$status" -ne 0 ]
   grep -Fq 'api repos/octo/example/commits/abcdef1' "$log"
-  ! grep -Fq 'addPullRequestReviewThreadReply' "$log"
+  run ! grep -Fq 'addPullRequestReviewThreadReply' "$log"
 }
 
 @test "reply rejects descriptions longer than 140 characters before contacting GitHub" {
@@ -99,7 +101,7 @@ EOF
   run bash "$root/scripts/reply-to-thread.sh" thread-1 --description 'Clarification: the retry limit is intentional.'
 
   [ "$status" -eq 0 ]
-  ! grep -Fq 'commits/' "$log"
+  run ! grep -Fq 'commits/' "$log"
   grep -Fq 'body=Clarification: the retry limit is intentional.' "$log"
 }
 
