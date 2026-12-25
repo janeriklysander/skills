@@ -8,7 +8,7 @@ This repository is intentionally not tied to a specific coding-agent harness. Sk
 
 ### coding-standards
 
-[`skills/coding-standards`](skills/coding-standards/SKILL.md) holds the judgement rules shared across repositories, one file per topic. It starts with [tests](skills/coding-standards/tests.md).
+[`skills/coding-standards`](skills/coding-standards/SKILL.md) holds the judgement rules shared across repositories, one file per topic. The topics are [readability](skills/coding-standards/readability.md), [types](skills/coding-standards/types.md) and [tests](skills/coding-standards/tests.md).
 
 ### docs
 
