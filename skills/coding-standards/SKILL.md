@@ -12,7 +12,7 @@ Judgement rules that no linter can check. The repository's own standards add to 
 Read each topic that matches the files you touch or review:
 
 - **Readability**, for every code file, tests and scripts included: [readability.md](readability.md)
-- **Types**, for files in a typed language that define or change the shape of data, or handle a union's variants: [types.md](types.md)
+- **Types**, for files in a typed language that define or change the shape of data, handle a union's variants, or add, change, compare or convert a domain value such as an identifier or a title: [types.md](types.md)
 - **Tests**, for test files and their helpers: [tests.md](tests.md)
 
 ## Scope
