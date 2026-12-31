@@ -1,0 +1,10 @@
+{
+  "name": "janeriklysander-skills",
+  "description": "Jan-Erik Lysander's agent skills for software engineering: coding standards, documentation, pull request feedback and writing in his voice.",
+  "author": {
+    "name": "Jan-Erik Lysander",
+    "url": "https://github.com/janeriklysander"
+  },
+  "repository": "https://github.com/janeriklysander/skills",
+  "license": "MIT"
+}

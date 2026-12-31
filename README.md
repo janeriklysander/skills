@@ -2,7 +2,7 @@
 
 Reusable, agent-agnostic skills for software engineering work.
 
-This repository is intentionally not tied to a specific coding-agent harness. Skill source lives in plain Markdown under `skills/<name>/`, with minimal frontmatter and bundled resources next to the skill that uses them.
+The skills are intentionally not tied to a specific coding-agent harness. Skill source lives in plain Markdown under `skills/<name>/`, with minimal frontmatter and bundled resources next to the skill that uses them.
 
 ## Skills
 
@@ -22,7 +22,11 @@ It includes:
 - Tone, voice, and code example guidance
 - A bundled Markdown lint script using markdownlint and Vale
 
-## Quickstart
+## Install
+
+Install the skills you want one by one with the installer, or install all of them as a Claude plugin. Pick one of the two per agent, because using both gives you the same skill twice.
+
+### Individual skills
 
 Run the open agent skills installer:
 
@@ -49,7 +53,26 @@ To install globally instead of into the current project:
 npx skills@latest add janeriklysander/skills --skill docs --global --yes
 ```
 
+### Claude plugin
+
+In Claude Desktop or on claude.ai:
+
+1. Open **Plugins**, or **Customize > Plugins** if your sidebar shows **Customize**.
+2. Select **Add > Add marketplace** and enter `janeriklysander/skills`.
+3. Add **janeriklysander-skills** from the list.
+
+The skills are then available in chat, Cowork, and Claude Code wherever you use the same account. See [Claude's plugin documentation](https://claude.com/docs/plugins/overview) for more.
+
+To install it from the Claude Code command line instead:
+
+```bash
+claude plugin marketplace add janeriklysander/skills
+claude plugin install janeriklysander-skills@janeriklysander
+```
+
 ## Updating
+
+### Update individual skills
 
 Update installed skills with:
 
@@ -66,6 +89,15 @@ npx skills@latest update --yes
 ```
 
 Use unattended updates only if you are comfortable accepting skill prompt changes automatically. For project-local skills shared with a team, prefer a scheduled pull request that runs `npx skills@latest update --yes` and lets the team review the diff.
+
+### Update the plugin
+
+In Claude Desktop, open **Add > Manage marketplaces** on the Plugins page. Select **Check for updates** on the marketplace, or turn on **Sync automatically**. In Claude Code, run:
+
+```bash
+claude plugin marketplace update janeriklysander
+claude plugin update janeriklysander-skills@janeriklysander
+```
 
 ## Manual usage
 
@@ -102,7 +134,7 @@ description: Create and improve technical documentation...
 ---
 ```
 
-Do not add harness-specific fields, environment variables, manifests, tool permissions, or install instructions to skill source files.
+Do not add harness-specific fields, environment variables, manifests, tool permissions, or install instructions to skill source files. The Claude plugin manifests live apart from them, in `.claude-plugin/`.
 
 ## License
 
