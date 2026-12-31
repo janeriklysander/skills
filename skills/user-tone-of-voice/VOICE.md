@@ -2,7 +2,7 @@
 
 ## Language
 
-Their English is intentionally non-native. Keep the phrasing they supply, quirks included, and write new text in plain, simple English with correct spelling and grammar. Match the language the user supplies or names, including Swedish. Preserve natural code-switching.
+The user's English is intentionally non-native. Keep the phrasing they supply, quirks included, and write new text in plain, simple English with correct spelling and grammar. Match the language the user supplies or names, including Swedish. Preserve natural code-switching.
 
 ## Sound
 
