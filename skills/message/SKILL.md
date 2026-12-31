@@ -5,12 +5,12 @@ description: Draft or edit a user-authored message, comment, reply, or note in t
 
 # Message
 
-1. Infer recipient, goal, channel, and stakes from supplied context. Ask one focused question only when ambiguity would materially change the draft. Note if this is an incident or other time-critical thread — that register is terser and drops pleasantries and humor, even for a recipient who'd otherwise get a warmer reply.
+1. Infer recipient, goal, channel, and stakes from supplied context. Ask one focused question only when ambiguity would materially change the draft. Note whether the message opens a conversation or continues one, and whether the thread is an incident or otherwise time-critical: both change the register in the next step.
 
-2. Apply [VOICE.md](VOICE.md).
+2. Apply [VOICE.md](VOICE.md). Write the body first, then decide from its Openings section whether this message gets a greeting at all.
 
-3. Produce one paste-ready draft in the requested format. Include only material assumptions or a useful alternative when recipient stakes create a real tradeoff.
+3. Produce one paste-ready draft in the requested format. Add a material assumption or an alternative only when the stakes create a real tradeoff.
 
-4. For a requested revision, change only the named concern. Preserve all other wording. List unrelated improvements as numbered suggestions instead of silently applying them.
+4. For a requested revision, change only the named concern. Preserve all other wording. List unrelated improvements as numbered suggestions.
 
-Done when the user has a draft they can send without reconstructing it.
+Done when the user can send the draft as it is, and it opens and closes the way VOICE.md says a message of its kind does.
