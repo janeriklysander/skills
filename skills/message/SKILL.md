@@ -9,7 +9,7 @@ description: Draft or edit a user-authored message, comment, reply, or note in t
 
 2. Apply [VOICE.md](VOICE.md).
 
-3. Produce one paste-ready draft in the requested format. Where VOICE.md calls for several short messages, separate them with a blank line. Add a material assumption or an alternative only when the stakes create a real tradeoff.
+3. Produce one paste-ready draft in the requested format. Add a material assumption or an alternative only when the stakes create a real tradeoff.
 
 4. For a requested revision, change only the named concern. Preserve all other wording. List unrelated improvements as numbered suggestions.
 
