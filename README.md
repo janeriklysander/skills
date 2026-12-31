@@ -22,6 +22,10 @@ It includes:
 - Tone, voice, and code example guidance
 - A bundled Markdown lint script using markdownlint and Vale
 
+### implement-ticket
+
+[`skills/implement-ticket`](skills/implement-ticket/SKILL.md) lets an agent work a ticket while its owner is away. It follows Matt Pocock's `implement` skill and answers the questions that `tdd` and `code-review` would otherwise ask the owner. Install those three from [`mattpocock/skills`](https://github.com/mattpocock/skills) beside it.
+
 ## Install
 
 Install the skills you want one by one with the installer, or install all of them as a Claude plugin. Pick one of the two per agent, because using both gives you the same skill twice.
