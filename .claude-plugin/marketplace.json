@@ -1,0 +1,14 @@
+{
+  "name": "janeriklysander",
+  "owner": {
+    "name": "Jan-Erik Lysander",
+    "url": "https://github.com/janeriklysander"
+  },
+  "description": "Jan-Erik Lysander's agent skills, as an installable plugin.",
+  "plugins": [
+    {
+      "name": "janeriklysander-skills",
+      "source": "./"
+    }
+  ]
+}

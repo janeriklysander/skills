@@ -5,7 +5,7 @@ bats_require_minimum_version 1.5.0
 setup() {
   repo="$BATS_TEST_TMPDIR/repo"
   mkdir "$repo"
-  cp -R "$BATS_TEST_DIRNAME"/../{AGENTS.md,CONTEXT.md,README.md,LICENSE,scripts,skills} "$repo"
+  cp -R "$BATS_TEST_DIRNAME"/../{.claude-plugin,AGENTS.md,CONTEXT.md,README.md,LICENSE,scripts,skills} "$repo"
 }
 
 check() {
@@ -15,7 +15,6 @@ check() {
 @test "a failing check doesn't hide the ones after it" {
   echo '[guide](missing.md)' >>"$repo/README.md"
   echo 'Always shout.' >>"$repo/skills/user-tone-of-voice/VOICE.md"
-  rm "$repo/skills/message/VOICE.md"
   echo 'Always whisper.' >"$repo/skills/message/VOICE.md"
 
   check links voice
@@ -103,6 +102,29 @@ check() {
   [[ $output == *'skills/unfinished'* ]]
 }
 
+@test "the plugin installs from its marketplace" {
+  check plugin
+
+  [ "$status" -eq 0 ]
+}
+
+@test "a marketplace that points outside the plugin fails the plugin check" {
+  sed -i.bak 's|"source": "./"|"source": "./missing"|' "$repo/.claude-plugin/marketplace.json"
+
+  check plugin
+
+  [ "$status" -ne 0 ]
+}
+
+@test "a symlink in a skill fails the plugin check" {
+  ln -s ../docs/SKILL.md "$repo/skills/message/LINK.md"
+
+  check plugin
+
+  [ "$status" -ne 0 ]
+  [[ $output == *'skills/message/LINK.md'* ]]
+}
+
 @test "a link to a missing file fails the link check" {
   echo '[guide](guides/missing.md)' >>"$repo/skills/docs/SKILL.md"
 
@@ -130,7 +152,6 @@ MD
 }
 
 @test "voice guides that differ fail the voice check" {
-  rm "$repo/skills/message/VOICE.md"
   echo 'Always shout.' >"$repo/skills/message/VOICE.md"
 
   check voice

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Usage: bash scripts/check.sh [check...]
 # Runs every check a pull request must pass, or only the named ones:
-# bats, shellcheck, markdown, skills, links, voice.
+# bats, shellcheck, markdown, skills, plugin, links, voice.
 # Needs Node.js, uv and jq. Downloads the pinned tools on first use.
 # shellcheck disable=SC2329 # The loop at the end calls each check by name.
 set -euo pipefail
@@ -9,6 +9,7 @@ set -euo pipefail
 bats_version=1.13.0
 shellcheck_version=0.11.0.1
 skills_version=1.10.1
+claude_code_version=2.1.358
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 root=$PWD
@@ -50,6 +51,25 @@ check_skills() {
   return "$result"
 }
 
+claude_plugin() {
+  CLAUDE_CONFIG_DIR="$tmp/claude" npx --yes "@anthropic-ai/claude-code@$claude_code_version" plugin "$@" </dev/null
+}
+
+# Claude's apps refuse or leave out symlinks, which would break a skill there.
+check_plugin() {
+  local links
+  links=$(find skills -type l)
+  if [ -n "$links" ]; then
+    echo "The plugin can't contain symlinks:"
+    echo "$links"
+    return 1
+  fi
+
+  claude_plugin validate . &&
+    claude_plugin marketplace add "$root" &&
+    claude_plugin install janeriklysander-skills@janeriklysander
+}
+
 # Prints "line<TAB>target" for each link outside code.
 links_in() {
   awk '
@@ -89,7 +109,7 @@ check_voice() {
   cmp skills/message/VOICE.md skills/user-tone-of-voice/VOICE.md
 }
 
-[ "$#" -gt 0 ] || set -- bats shellcheck markdown skills links voice
+[ "$#" -gt 0 ] || set -- bats shellcheck markdown skills plugin links voice
 
 failed=0
 for name in "$@"; do
