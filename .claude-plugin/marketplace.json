@@ -8,10 +8,7 @@
   "plugins": [
     {
       "name": "janeriklysander-skills",
-      "source": "./",
-      "version": "1.0.0",
-      "description": "Jan-Erik Lysander's agent skills for software engineering: coding standards, documentation, pull request feedback and writing in his voice.",
-      "category": "engineering"
+      "source": "./"
     }
   ]
 }

@@ -63,7 +63,7 @@ CI runs the same command as the `checks` job on every pull request. The script n
 
 - A suppressed finding names its rule and gives a reason.
 - `skills/message/VOICE.md` is a copy of the one in `user-tone-of-voice`, because Claude's apps don't accept symlinks in a plugin. Change both together.
-- When you change anything in `skills/`, raise the `version` in both files in `.claude-plugin/`. Installed plugins only update when it changes. List a new skill in `plugin.json`.
+- When you change anything in `skills/`, raise the `version` in `.claude-plugin/plugin.json`. Installed plugins only update when it changes. List a new skill there too.
 - Vale checks prose and never blocks a merge. Where it is installed, run it with `bash skills/docs/scripts/lint-docs.sh <file-or-directory>`.
 
 ## Working rules

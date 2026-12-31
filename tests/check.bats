@@ -13,8 +13,7 @@ check() {
 }
 
 set_version() {
-  local manifest="$repo/.claude-plugin/$1.json"
-  sed -i.bak "s/\"version\": .*/\"version\": \"$2\",/" "$manifest"
+  sed -i.bak "s/\"version\": .*/\"version\": \"$1\",/" "$repo/.claude-plugin/plugin.json"
 }
 
 # Makes the current files the ones that are on GitHub's main branch.
@@ -138,15 +137,6 @@ publish() {
   [[ $output == *'./skills/message'* ]]
 }
 
-@test "different versions in the two manifests fail the plugin check" {
-  set_version marketplace 99.0.0
-
-  check plugin
-
-  [ "$status" -ne 0 ]
-  [[ $output == *'99.0.0'* ]]
-}
-
 @test "a changed skill without a new version fails the version check" {
   publish
   echo 'More advice.' >>"$repo/skills/message/SKILL.md"
@@ -159,7 +149,7 @@ publish() {
 @test "a changed skill with a new version passes the version check" {
   publish
   echo 'More advice.' >>"$repo/skills/message/SKILL.md"
-  set_version plugin 99.0.0
+  set_version 99.0.0
 
   check version
 

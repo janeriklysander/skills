@@ -55,23 +55,11 @@ claude_plugin() {
   CLAUDE_CONFIG_DIR="$tmp/claude" npx --yes "@anthropic-ai/claude-code@$claude_code_version" plugin "$@" </dev/null
 }
 
-# Two manifests name the version, and the skills are listed by hand, so both
-# can fall behind.
-manifests_agree() {
-  local plugin_version listed_version result=0
-  plugin_version=$(jq -r .version .claude-plugin/plugin.json)
-  listed_version=$(jq -r '.plugins[0].version' .claude-plugin/marketplace.json)
-  if [ "$plugin_version" != "$listed_version" ]; then
-    echo "plugin.json has version $plugin_version, but marketplace.json has $listed_version."
-    result=1
-  fi
-
-  if ! diff <(printf './%s\n' skills/*/ | sed 's|/$||' | sort) \
-    <(jq -r '.skills[]' .claude-plugin/plugin.json | sort); then
-    echo 'The skills in plugin.json (>) are not the folders in skills/ (<).'
-    result=1
-  fi
-  return "$result"
+every_skill_is_listed() {
+  diff <(printf './%s\n' skills/*/ | sed 's|/$||' | sort) \
+    <(jq -r '.skills[]' .claude-plugin/plugin.json | sort) && return
+  echo 'The skills in plugin.json (>) are not the folders in skills/ (<).'
+  return 1
 }
 
 # Claude's apps refuse or leave out symlinks, which would break a skill there.
@@ -84,7 +72,7 @@ check_plugin() {
     return 1
   fi
 
-  manifests_agree &&
+  every_skill_is_listed &&
     claude_plugin validate . &&
     claude_plugin marketplace add "$root" &&
     claude_plugin install janeriklysander-skills@janeriklysander
@@ -97,7 +85,7 @@ check_version() {
   git diff --quiet "$base" -- skills .claude-plugin && return
   published=$(git show "$base:.claude-plugin/plugin.json" | jq -r .version)
   [ "$(jq -r .version .claude-plugin/plugin.json)" != "$published" ] && return
-  echo "The plugin changed but its version is still $published. Raise it in both files in .claude-plugin/."
+  echo "The plugin changed but its version is still $published. Raise it in .claude-plugin/plugin.json."
   return 1
 }
 
