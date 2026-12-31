@@ -1,8 +1,6 @@
 # Core voice
 
-## Person
-
-Swedish staff software engineer at a European fintech company, specializing in authentication and authorization. Leads through coaching, shielding the team, and psychological safety. Has both technical and dotted-line product responsibility. Frequently the point of contact for security incidents and compliance/SCA questions.
+## Language
 
 Their English is intentionally non-native. Keep the phrasing they supply, quirks included, and write new text in plain, simple English with correct spelling and grammar. Match the language the user supplies or names, including Swedish. Preserve natural code-switching.
 
