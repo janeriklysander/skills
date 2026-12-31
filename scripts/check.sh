@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Usage: bash scripts/check.sh [check...]
 # Runs every check a pull request must pass, or only the named ones:
-# bats, shellcheck, markdown, skills, plugin, links, voice.
+# bats, shellcheck, markdown, skills, plugin, version, links, voice.
 # Needs Node.js, uv and jq. Downloads the pinned tools on first use.
 # shellcheck disable=SC2329 # The loop at the end calls each check by name.
 set -euo pipefail
@@ -55,6 +55,13 @@ claude_plugin() {
   CLAUDE_CONFIG_DIR="$tmp/claude" npx --yes "@anthropic-ai/claude-code@$claude_code_version" plugin "$@" </dev/null
 }
 
+every_skill_is_listed() {
+  diff <(printf './%s\n' skills/*/ | sed 's|/$||' | sort) \
+    <(jq -r '.skills[]' .claude-plugin/plugin.json | sort) && return
+  echo 'The skills in plugin.json (>) are not the folders in skills/ (<).'
+  return 1
+}
+
 # Claude's apps refuse or leave out symlinks, which would break a skill there.
 check_plugin() {
   local links
@@ -65,9 +72,21 @@ check_plugin() {
     return 1
   fi
 
-  claude_plugin validate . &&
+  every_skill_is_listed &&
+    claude_plugin validate . &&
     claude_plugin marketplace add "$root" &&
     claude_plugin install janeriklysander-skills@janeriklysander
+}
+
+# Claude only updates an installed plugin when its version changes.
+check_version() {
+  local base published
+  base=$(git merge-base origin/main HEAD) || return 1
+  git diff --quiet "$base" -- skills .claude-plugin && return
+  published=$(git show "$base:.claude-plugin/plugin.json" | jq -r .version)
+  [ "$(jq -r .version .claude-plugin/plugin.json)" != "$published" ] && return
+  echo "The plugin changed but its version is still $published. Raise it in .claude-plugin/plugin.json."
+  return 1
 }
 
 # Prints "line<TAB>target" for each link outside code.
@@ -109,7 +128,7 @@ check_voice() {
   cmp skills/message/VOICE.md skills/user-tone-of-voice/VOICE.md
 }
 
-[ "$#" -gt 0 ] || set -- bats shellcheck markdown skills plugin links voice
+[ "$#" -gt 0 ] || set -- bats shellcheck markdown skills plugin version links voice
 
 failed=0
 for name in "$@"; do

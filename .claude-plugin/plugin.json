@@ -1,10 +1,19 @@
 {
   "name": "janeriklysander-skills",
+  "version": "1.0.0",
   "description": "Jan-Erik Lysander's agent skills for software engineering: coding standards, documentation, pull request feedback and writing in his voice.",
   "author": {
     "name": "Jan-Erik Lysander",
     "url": "https://github.com/janeriklysander"
   },
+  "homepage": "https://github.com/janeriklysander/skills",
   "repository": "https://github.com/janeriklysander/skills",
-  "license": "MIT"
+  "license": "MIT",
+  "skills": [
+    "./skills/address-pr-comments",
+    "./skills/coding-standards",
+    "./skills/docs",
+    "./skills/message",
+    "./skills/user-tone-of-voice"
+  ]
 }

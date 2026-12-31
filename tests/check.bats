@@ -12,6 +12,18 @@ check() {
   run bash "$repo/scripts/check.sh" "$@"
 }
 
+set_version() {
+  sed -i.bak "s/\"version\": .*/\"version\": \"$1\",/" "$repo/.claude-plugin/plugin.json"
+}
+
+# Makes the current files the ones that are on GitHub's main branch.
+publish() {
+  git -C "$repo" init --quiet
+  git -C "$repo" add --all
+  git -C "$repo" -c user.name=Test -c user.email=test@example.com commit --quiet --message Publish
+  git -C "$repo" update-ref refs/remotes/origin/main HEAD
+}
+
 @test "a failing check doesn't hide the ones after it" {
   echo '[guide](missing.md)' >>"$repo/README.md"
   echo 'Always shout.' >>"$repo/skills/user-tone-of-voice/VOICE.md"
@@ -114,6 +126,43 @@ check() {
   check plugin
 
   [ "$status" -ne 0 ]
+}
+
+@test "a skill missing from the plugin's list fails the plugin check" {
+  sed -i.bak '/skills\/message"/d' "$repo/.claude-plugin/plugin.json"
+
+  check plugin
+
+  [ "$status" -ne 0 ]
+  [[ $output == *'./skills/message'* ]]
+}
+
+@test "a changed skill without a new version fails the version check" {
+  publish
+  echo 'More advice.' >>"$repo/skills/message/SKILL.md"
+
+  check version
+
+  [ "$status" -ne 0 ]
+}
+
+@test "a changed skill with a new version passes the version check" {
+  publish
+  echo 'More advice.' >>"$repo/skills/message/SKILL.md"
+  set_version 99.0.0
+
+  check version
+
+  [ "$status" -eq 0 ]
+}
+
+@test "a change outside the plugin passes the version check" {
+  publish
+  echo 'More to read.' >>"$repo/README.md"
+
+  check version
+
+  [ "$status" -eq 0 ]
 }
 
 @test "a symlink in a skill fails the plugin check" {
